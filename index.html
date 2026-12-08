@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Logic Games Lab — Handouts</title>
+<style>
+  :root{
+    --navy:#143865; --blue:#1c4f8f; --dgold:#8c7535; --gold:#d39f10;
+    --sky-d:#c1cddd; --sky:#e1e8f2; --sky-l:#edf2f9; --warm:#efe9d9;
+    --ink:#1a2433; --mut:#5a6a80; --paper:#ffffff;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:#f4f6f9; color:var(--ink);
+    font-family:"Calibri","Segoe UI",system-ui,-apple-system,sans-serif;
+    line-height:1.5; font-size:16px;
+  }
+  .wrap{max-width:880px; margin:0 auto; padding:24px 20px 80px;}
+
+  /* ---- top banner ---- */
+  .banner{
+    background:linear-gradient(135deg,var(--navy),var(--blue));
+    color:#fff; border-radius:16px; padding:30px 34px; margin-bottom:26px;
+    position:relative; overflow:hidden;
+  }
+  .banner::after{content:"";position:absolute;right:-50px;top:-50px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.07);}
+  .banner .eyebrow{letter-spacing:3px;text-transform:uppercase;font-size:13px;color:var(--sky-d);font-weight:700;}
+  .banner h1{margin:6px 0 4px;font-family:"Cambria",Georgia,serif;font-size:34px;line-height:1.1;}
+  .banner .sub{color:var(--sky);font-size:16px;}
+  .banner .pill{display:inline-block;background:var(--gold);color:var(--navy);font-weight:700;
+    font-size:13px;padding:5px 12px;border-radius:20px;margin-top:14px;letter-spacing:.5px;}
+
+  /* ---- quick nav ---- */
+  .nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px;}
+  .nav a{text-decoration:none;font-size:13px;font-weight:600;color:var(--navy);
+    background:#fff;border:1px solid var(--sky-d);border-radius:8px;padding:7px 11px;}
+  .nav a:hover{background:var(--sky-l);}
+
+  /* ---- lesson divider ---- */
+  .lesson{
+    margin:34px 0 18px; padding:14px 20px; border-radius:12px;
+    background:var(--navy); color:#fff; display:flex;align-items:center;gap:14px;
+  }
+  .lesson .num{font-family:"Cambria",serif;font-size:30px;font-weight:700;color:var(--gold);line-height:1;}
+  .lesson h2{margin:0;font-size:20px;font-family:"Cambria",serif;}
+  .lesson .meta{margin-left:auto;font-size:13px;color:var(--sky-d);text-align:right;}
+
+  /* ---- game card ---- */
+  .card{background:var(--paper);border:1px solid var(--sky-d);border-radius:14px;
+    padding:22px 24px;margin-bottom:20px;box-shadow:0 1px 3px rgba(20,56,101,.06);}
+  .card h3{margin:0 0 2px;font-size:20px;color:var(--navy);font-family:"Cambria",serif;}
+  .card .handout{font-size:12px;color:var(--mut);font-weight:600;letter-spacing:.5px;text-transform:uppercase;}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px;}
+  .tag{font-size:12px;font-weight:700;padding:4px 11px;border-radius:14px;letter-spacing:.5px;}
+  .tag.engage{background:var(--blue);color:#fff;}
+  .tag.study{background:var(--dgold);color:#fff;}
+  .tag.activate{background:var(--navy);color:#fff;}
+  .tag.think{background:var(--warm);color:var(--dgold);}
+  .tag.time{background:var(--sky-l);color:var(--navy);border:1px solid var(--sky-d);}
+  .how{background:var(--sky-l);border-radius:10px;padding:12px 16px;margin:12px 0;font-size:15px;}
+  .how b{color:var(--navy);}
+  ol,ul{margin:10px 0 10px 4px;padding-left:22px;}
+  li{margin:5px 0;}
+  .item{background:var(--sky-l);border-radius:8px;padding:10px 14px;margin:8px 0;}
+  .item .q{font-weight:600;color:var(--ink);}
+  .ans{color:var(--dgold);font-size:14px;margin-top:5px;}
+  .ans b{color:var(--dgold);}
+  .lang{font-size:14px;color:var(--mut);font-style:italic;margin-top:12px;border-top:1px dashed var(--sky-d);padding-top:10px;}
+  .tip{background:var(--navy);color:#fff;border-radius:10px;padding:14px 16px;margin:14px 0;font-size:15px;}
+  .tip .lab{color:var(--gold);font-weight:700;display:block;margin-bottom:4px;font-size:13px;letter-spacing:.5px;text-transform:uppercase;}
+  .teacher{background:var(--warm);border-left:4px solid var(--dgold);border-radius:6px;padding:10px 14px;font-size:14px;margin-top:12px;}
+  .teacher b{color:var(--dgold);}
+
+  /* ---- logic grid ---- */
+  table.grid{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px;}
+  table.grid th,table.grid td{border:1px solid var(--sky-d);padding:8px 6px;text-align:center;}
+  table.grid th{background:var(--navy);color:#fff;font-weight:700;}
+  table.grid td:first-child,table.grid th:first-child{background:var(--sky-l);color:var(--navy);font-weight:700;text-align:left;padding-left:10px;}
+  .divcol{border-left:2px solid var(--navy)!important;}
+  .answerline{margin:6px 0;font-size:15px;}
+
+  /* ---- scoreboard ---- */
+  table.score{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px;}
+  table.score th,table.score td{border:1px solid var(--sky-d);padding:9px 6px;text-align:center;}
+  table.score th{background:var(--navy);color:#fff;}
+  table.score td:first-child,table.score th:first-child{text-align:left;font-weight:700;color:var(--navy);padding-left:10px;}
+  table.score td.total{background:var(--warm);font-weight:700;}
+  .awards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;}
+  .award{background:var(--sky-l);border-radius:8px;padding:10px 14px;font-size:14px;}
+  .award b{color:var(--navy);display:block;}
+
+  .break{background:var(--gold);color:var(--navy);border-radius:12px;padding:16px 22px;
+    text-align:center;font-weight:700;font-size:18px;margin:26px 0;font-family:"Cambria",serif;}
+
+  .footer{text-align:center;color:var(--mut);font-size:13px;margin-top:40px;padding-top:18px;border-top:1px solid var(--sky-d);}
+
+  /* ---- print ---- */
+  @media print{
+    body{background:#fff;font-size:11.5pt;}
+    .wrap{max-width:none;padding:0;}
+    .nav{display:none;}
+    .card,.lesson,.banner{box-shadow:none;}
+    .card{break-inside:avoid;page-break-inside:avoid;border-color:#bbb;}
+    .lesson{break-after:avoid;}
+    .banner{background:var(--navy)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .tag,.tip,.lesson,table th,.break,.award,.how,.item,.teacher{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    a[href^="#"]{color:inherit;text-decoration:none;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="banner">
+    <div class="eyebrow">Introduction to Logic &amp; Critical Thinking · Summer Camp Special</div>
+    <h1>The Logic Games Lab</h1>
+    <div class="sub">Five games · five ways to think · <b>student handouts</b></div>
+    <span class="pill">B2 ESL  ·  100 min + 15 min break + 100 min</span>
+  </div>
+
+  <div class="nav">
+    <a href="#how">How today works</a>
+    <a href="#l1">Lesson 1</a>
+    <a href="#gA">A · Would You Rather</a>
+    <a href="#gB">B · Lateral Riddles</a>
+    <a href="#gC">C · Who Owns the Zebra</a>
+    <a href="#gD">D · Broken Machine</a>
+    <a href="#l2">Lesson 2</a>
+    <a href="#gE">E · Better Bet</a>
+    <a href="#gF">F · Impossible Inventions</a>
+    <a href="#gG">G · Tournament</a>
+  </div>
+
+  <div class="card" id="how">
+    <h3>How today works</h3>
+    <p>Today is a <b>thinking Olympics</b>. Each game trains a <b>different way your brain solves problems</b>. You'll feel your brain switch gears from game to game. Each half of the day follows the same arc:</p>
+    <div class="tags">
+      <span class="tag engage">ENGAGE</span><span style="font-size:14px;color:var(--mut);align-self:center;">a quick game wakes your brain up</span>
+    </div>
+    <div class="tags">
+      <span class="tag study">STUDY</span><span style="font-size:14px;color:var(--mut);align-self:center;">you notice HOW you just solved it</span>
+    </div>
+    <div class="tags">
+      <span class="tag activate">ACTIVATE</span><span style="font-size:14px;color:var(--mut);align-self:center;">a bigger challenge — use the move, or invent your own</span>
+    </div>
+    <p style="margin-bottom:0;">Team scores run all day. <b>Every team wins an award at the end.</b> No textbook needed — everything you need is on this sheet.</p>
+  </div>
+
+  <!-- ================= LESSON 1 ================= -->
+  <div class="lesson" id="l1">
+    <span class="num">1</span>
+    <h2>Lesson 1 — Lateral, Deductive &amp; Systems thinking</h2>
+    <span class="meta">100 minutes<br>+ 15-min break after</span>
+  </div>
+
+  <!-- A -->
+  <div class="card" id="gA">
+    <div class="handout">Handout A · Warm-up</div>
+    <h3>Would You Rather? (Logic Edition)</h3>
+    <div class="tags"><span class="tag engage">ENGAGE</span><span class="tag time">~15 min</span><span class="tag think">Whole class</span></div>
+    <div class="how"><b>How to play:</b> Everyone picks a side (move left/right, or hands up). A few students give <b>ONE reason</b> using <i>"I'd rather… because…"</i>. No wrong answers — only better reasons!</div>
+    <ol>
+      <li>Always <b>know</b> when someone is lying, OR always <b>get away</b> with your own lies?</li>
+      <li>Have a map that shows the <b>past</b>, OR one that shows the <b>future</b>?</li>
+      <li>Be 10 minutes <b>early</b> for everything forever, OR 10 minutes <b>late</b>?</li>
+      <li>Win every game but have <b>no friends</b> to play with, OR lose every game with <b>great friends</b>?</li>
+      <li>Know the answer to any question but <b>never be believed</b>, OR be believed about everything but <b>often be wrong</b>?</li>
+      <li>Solve any puzzle <b>instantly</b>, OR <b>enjoy</b> puzzles that take you hours?</li>
+      <li>Give up the <b>internet</b> for a month, OR give up your <b>favourite food</b> for a year?</li>
+      <li>Make one big decision <b>for everyone</b>, OR let everyone decide and <b>live with the result</b>?</li>
+    </ol>
+    <div class="lang">Language: "I'd rather… because…" · "The point is…" · "That's why I'd choose…"</div>
+  </div>
+
+  <!-- B -->
+  <div class="card" id="gB">
+    <div class="handout">Handout B · Teacher reads aloud</div>
+    <h3>Lateral Riddles</h3>
+    <div class="tags"><span class="tag study">STUDY</span><span class="tag think">Lateral thinking</span><span class="tag time">~25 min</span><span class="tag think">Teams</span></div>
+    <div class="how"><b>How to play:</b> You'll hear a strange situation. Teams may ask only <b>YES/NO questions</b> to work out what happened. The trick: find the hidden <b>assumption</b> and step around it.</div>
+
+    <div class="item"><span class="q">1. A man pushes his car to a hotel and loses all his money. What happened?</span></div>
+    <div class="item"><span class="q">2. A woman had an umbrella but did not get wet, even though it never stopped raining and she had no coat. How?</span></div>
+    <div class="item"><span class="q">3. A short man rides the lift to the 7th floor and walks the rest — except on rainy days, when he rides all the way to 10. Why?</span></div>
+    <div class="item"><span class="q">4. Two children born in the same hour of the same day to the same mother are NOT twins. How?</span></div>
+    <div class="item"><span class="q">5. A woman shoots her husband, holds him underwater five minutes, then hangs him. An hour later they have dinner together. How?</span></div>
+    <div class="item"><span class="q">6. A dead man lies in an empty field wearing a backpack that never opened. What happened?</span></div>
+
+    <div class="teacher"><b>Think about it:</b> Each riddle traps you with something you <i>assumed</i> without noticing. Lateral thinking means catching that hidden assumption and stepping around it. Where else in life do we get stuck on an assumption?</div>
+  </div>
+
+  <!-- C -->
+  <div class="card" id="gC">
+    <div class="handout">Handout C · Deduction game</div>
+    <h3>Who Owns the Zebra? (mini)</h3>
+    <div class="tags"><span class="tag activate">ACTIVATE</span><span class="tag think">Deductive thinking</span><span class="tag time">~25 min</span><span class="tag think">Teams of 3–4</span></div>
+    <div class="how">Three friends — <b>Ana, Ben, Cara</b> — each have a different <b>pet</b>, <b>house colour</b>, and <b>drink</b>. Use the clues to fill the grid. Cross out (✗) what can't be true; tick (✓) what must be. Start from what you're sure of.</div>
+    <p style="margin-bottom:4px;"><b>The clues:</b></p>
+    <ol>
+      <li>Ana does not live in the red house.</li>
+      <li>The person with the cat drinks tea.</li>
+      <li>Ben drinks coffee.</li>
+      <li>Cara lives in the blue house.</li>
+      <li>The dog's owner lives in the green house.</li>
+      <li>Ana does not have the fish.</li>
+    </ol>
+    <table class="grid">
+      <tr><th></th><th>Red</th><th>Blue</th><th>Green</th><th class="divcol">Cat</th><th>Dog</th><th>Fish</th><th class="divcol">Tea</th><th>Coffee</th><th>Juice</th></tr>
+      <tr><td>Ana</td><td></td><td></td><td></td><td class="divcol"></td><td></td><td></td><td class="divcol"></td><td></td><td></td></tr>
+      <tr><td>Ben</td><td></td><td></td><td></td><td class="divcol"></td><td></td><td></td><td class="divcol"></td><td></td><td></td></tr>
+      <tr><td>Cara</td><td></td><td></td><td></td><td class="divcol"></td><td></td><td></td><td class="divcol"></td><td></td><td></td></tr>
+    </table>
+    <div class="answerline">Ana: house = __________  pet = __________  drink = __________</div>
+    <div class="answerline">Ben: house = __________  pet = __________  drink = __________</div>
+    <div class="answerline">Cara: house = __________  pet = __________  drink = __________</div>
+  </div>
+
+  <!-- D -->
+  <div class="card" id="gD">
+    <div class="handout">Handout D · Systems game</div>
+    <h3>The Broken Machine</h3>
+    <div class="tags"><span class="tag activate">ACTIVATE</span><span class="tag think">Systems thinking</span><span class="tag time">~35 min</span><span class="tag think">Teams of 3–4</span></div>
+    <div class="how">A <b>system</b> is parts working together. When one part fails, the whole thing can stop — but the real cause is often <b>not where the problem shows up</b>. Read a case, map the steps, find where it really breaks, and propose a fix.</div>
+
+    <div class="item"><span class="q">Case 1 — The cold shower</span><br>
+      Every morning the shower runs cold; the family blames the shower. But: the heater is fine at night; it only fails in the morning; three people shower one after another; the heater needs 40 minutes to reheat.
+      <div class="ans">Your task: Where does the system really break? Find a fix that isn't "buy a new shower."</div></div>
+    <div class="item"><span class="q">Case 2 — The late bus</span><br>
+      Students are always late; they blame the bus. But: the bus leaves on time; it's full by stop two so some can't board; the next bus is 20 minutes later; most latecomers board at stop two.
+      <div class="ans">Your task: Map the chain. Where's the real bottleneck? Suggest two different fixes.</div></div>
+    <div class="item"><span class="q">Case 3 — The failing group project</span><br>
+      A team keeps missing deadlines; they blame "laziness." But: no one knows who does what; they meet only the day before; one person has all the files; messages go unanswered for days.
+      <div class="ans">Your task: This is a SYSTEM problem, not a people problem. What parts are missing? Design a better system.</div></div>
+    <div class="lang">Map it like this: <b>step → step → step</b>, then circle where it breaks. Ask: <i>"If we fix only this one part, does the whole system work?"</i></div>
+  </div>
+
+  <div class="break">☕ BREAK — 15 minutes · recharge those brains!</div>
+
+  <!-- ================= LESSON 2 ================= -->
+  <div class="lesson" id="l2">
+    <span class="num">2</span>
+    <h2>Lesson 2 — Probabilistic &amp; Divergent thinking + Tournament</h2>
+    <span class="meta">100 minutes</span>
+  </div>
+
+  <!-- E -->
+  <div class="card" id="gE">
+    <div class="handout">Handout E · Probability game</div>
+    <h3>Better Bet?</h3>
+    <div class="tags"><span class="tag engage">ENGAGE</span><span class="tag study">STUDY</span><span class="tag think">Probabilistic thinking</span><span class="tag time">~45 min</span><span class="tag think">Teams</span></div>
+    <div class="how">For each puzzle, your team votes for the <b>smarter choice</b> — then explain the odds. Use: <i>"it's likely / unlikely…", "there's a good chance…", "the odds are…"</i>. Then compare what <b>felt</b> right with what the <b>numbers</b> say.</div>
+    <ol>
+      <li>A) Flip a coin; heads wins $10.  B) Roll a die; a six wins $50. Which has the better <b>chance</b> of winning something? Which has the better <b>prize</b>?</li>
+      <li>A bag has 8 red balls and 2 blue. You win on red. Would you play? What are the odds?</li>
+      <li>Lightning, or a car crash on a normal drive to the shops — which should you worry about more, and why?</li>
+      <li>Pay $1 to roll a die; roll a 6 and get $5. Over many rolls, do you win or lose money?</li>
+      <li>One doctor says a treatment "fails 10% of the time"; another says it "works 90% of the time." Which sounds safer — and are they different?</li>
+      <li>You've flipped 5 heads in a row. Is the next flip MORE likely to be tails? (Careful!)</li>
+    </ol>
+    <div class="teacher"><b>The takeaway:</b> Our gut is often WRONG about chance. We fear rare things, feel "due" for a win, and get fooled by framing. Probabilistic thinking means trusting the odds over the gut feeling.</div>
+  </div>
+
+  <!-- F -->
+  <div class="card" id="gF">
+    <div class="handout">Handout F · Divergent game</div>
+    <h3>Impossible Inventions</h3>
+    <div class="tags"><span class="tag activate">ACTIVATE</span><span class="tag think">Divergent thinking</span><span class="tag time">~35 min</span><span class="tag think">Teams of 3–4</span></div>
+    <div class="how">No wrong answers — only <b>more</b> answers. Your team gets a silly problem and <b>5 minutes</b> to brainstorm as many solutions as possible. Points for <b>quantity</b> first, bonus for the most original. Don't judge — just pile them up!</div>
+    <ol>
+      <li>Design a cup that won't spill, even on the Moon.</li>
+      <li>Invent a way to wake up happy every single morning.</li>
+      <li>Create a backpack for someone who has no hands.</li>
+      <li>Design a sport people of any age can play together equally.</li>
+      <li>Invent something that makes waiting in line fun.</li>
+      <li>Create a gadget that helps you learn a language in your sleep.</li>
+    </ol>
+    <p><b>Our team's problem:</b> ________________________ &nbsp; <b>Idea count (aim for 15+):</b> ______</p>
+    <div class="lang">Language: "What if we…" · "Yes, and we could also…" · "Here's a wild one…"</div>
+  </div>
+
+  <!-- G -->
+  <div class="card" id="gG">
+    <div class="handout">Handout G · Tournament &amp; scoreboard</div>
+    <h3>The Logic Games Lab — Grand Tournament</h3>
+    <div class="tags"><span class="tag activate">ACTIVATE</span><span class="tag think">All five styles</span><span class="tag time">~20 min</span><span class="tag think">Teams → class</span></div>
+    <div class="how"><b>Lightning round!</b> One quick challenge of each type. First team with a good answer <b>AND a reason</b> wins the point. Then total the day's scores and give the awards.</div>
+    <p style="margin-bottom:4px;"><b>One of each:</b></p>
+    <ol>
+      <li><b>Lateral:</b> "What can travel around the world while staying in one corner?"</li>
+      <li><b>Deductive:</b> "Tom is older than Mia. Mia is older than Sam. Who is youngest?"</li>
+      <li><b>Systems:</b> "Name one part of 'getting to class on time' that, if it breaks, makes you late."</li>
+      <li><b>Probabilistic:</b> "Flip a fair coin twice — chance of two heads?"</li>
+      <li><b>Divergent:</b> "In 30 seconds, name as many uses for a paperclip as you can!"</li>
+    </ol>
+
+    <p style="margin:16px 0 4px;"><b>Scoreboard</b></p>
+    <table class="score">
+      <tr><th>Team</th><th>G1</th><th>G2</th><th>G3</th><th>G4</th><th>G5</th><th>Tourn.</th><th>Total</th></tr>
+      <tr><td>Team 1</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="total"></td></tr>
+      <tr><td>Team 2</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="total"></td></tr>
+      <tr><td>Team 3</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="total"></td></tr>
+      <tr><td>Team 4</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="total"></td></tr>
+      <tr><td>Team 5</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="total"></td></tr>
+    </table>
+
+    <p style="margin:16px 0 4px;"><b>Camp awards — every team wins something!</b></p>
+    <div class="awards">
+      <div class="award"><b>Sharpest Deducer</b>cracked the logic grid fastest</div>
+      <div class="award"><b>Wildest Inventor</b>most original impossible invention</div>
+      <div class="award"><b>Best Systems Fixer</b>found the real cause of a broken machine</div>
+      <div class="award"><b>Coolest Head on the Odds</b>best probability reasoning</div>
+      <div class="award"><b>Best Question</b>the YES/NO question that cracked a riddle</div>
+      <div class="award"><b>Dream Team</b>best teamwork and encouragement</div>
+    </div>
+    <div class="lang">Quick reflection (say one aloud): "Today my brain worked hardest during… because it made me think in a NEW way."</div>
+  </div>
+
+  <div class="footer">
+    Approach International Student Center · Introduction to Logic &amp; Critical Thinking · The Logic Games Lab<br>
+    <span style="font-size:12px;">Tip: use your browser's Print → "Save as PDF" to print these handouts. Each game card stays on its own section.</span>
+  </div>
+
+</div>
+</body>
+</html>
